@@ -6,7 +6,7 @@
 |:---:|:---:|
 | ![Interrupted PETG print with supports on the plate](docs/side.jpg) | ![New layers above the horizontal restart seam](docs/resumed.jpg) |
 
-**One observed restart.** The operator reported about eight new layers at the first check. The photo shows further deposition above a visible join. Completion and joint strength are unverified. The first restart used a manually prepared file. This repo reconstructs the workflow from that case.
+**One observed restart.** At the first check, about eight new layers were visible. The photo shows further deposition above a visible join. Completion and joint strength are unverified. The first restart used a manually prepared file. This repo reconstructs the workflow from that case.
 
 ## Try it locally
 
@@ -32,9 +32,19 @@ A percentage and a layer number leave several plausible stop points. This screen
 
 ![Layer 549 inspection with the T1 and M971 events](docs/inspect.png)
 
-The operator chose a partial layer restart after the support interface. A separate, reviewed single-material tail supplied the remaining paths. Its first layer maps to original layer 549. The previous nominal height was 114.556 mm and the next was 114.638 mm. The photograph shows why a grid surface alone cannot prove which paths were finished.
+I assumed the support interface was complete and resumed partway through layer 549, after the material-change block. A separate, reviewed single-material tail supplied the remaining paths. Its first layer maps to original layer 549. The photograph shows why a grid surface alone cannot prove which paths were finished.
 
 ![Top view showing four supports and grid infill](docs/top.jpg)
+
+### How I set the Z reference on the A1 mini
+
+After cancelling the job, I left the part on the plate and pressed **Home**. The nozzle touched the top layer and lifted slightly on its own. In the **XYZ** menu, I then pressed **Z ↓** several times until the clean, cold nozzle just touched a thin strand of grid infill near the center of the part. There was no visible gap.
+
+The file used that final contact position as the reference for relative Z moves. I took the nominal surface height of 114.556 mm from the slice. The nozzle first lifted 5 mm for travel. The first resumed line was set 0.082 mm above the contact point, corresponding to Z 114.638 mm in the original model.
+
+> This describes one restart. Homing over a part can cause a collision, and thin infill can flex. Contact alone cannot establish the absolute height above the bed.
+
+### Path comparison
 
 The new draft and the file used on the printer matched on **166,998 deposition moves across 439 layers**. Both finish deposition at 175.872 mm. The draft parks at 177.872 mm, the field file at 178 mm. Travel, speed and parking can differ even with the same deposition digest.
 

@@ -30,4 +30,24 @@ The digest compares ordered layer indices, XY start and end, deposition Z, comma
 
 ## Observed example
 
-One A1 mini operator reported about eight visually aligned new layers after a restart. Layer 549 of 987 was displayed. The selected hypothesis resumed after a support interface and a material-change block. The manual reference was assumed at 114.556 mm. The first deposition was at 114.638 mm. The reviewed tail contained 439 layers and 166,998 deposition moves. These numbers must never become defaults for another model. The exact stop and the finished part's strength were not verified.
+### English · A1 mini, layer 549 of 987
+
+After cancelling the job, I left the part on the plate and pressed **Home**. The nozzle touched the top layer and lifted slightly on its own. In the **XYZ** menu, I then pressed **Z ↓** several times until the clean, cold nozzle just touched a thin strand of grid infill near the center of the part. There was no visible gap.
+
+The file used that final contact position as the reference for relative Z moves. I took the nominal surface height of 114.556 mm from the slice. The nozzle first lifted 5 mm for travel. The first resumed line was set 0.082 mm above the contact point, corresponding to Z 114.638 mm in the original model.
+
+> This describes one restart. Homing over a part can cause a collision, and thin infill can flex. Contact alone cannot establish the absolute height above the bed.
+
+### Русский · A1 mini, слой 549 из 987
+
+После отмены задания я оставил деталь на пластине и нажал **Home**. Сопло коснулось верхнего слоя и само немного приподнялось. Затем в меню **XYZ** я несколько раз нажал **Z ↓**, пока чистое холодное сопло слегка коснулось тонкой перемычки сетки в центре детали. В точке касания видимого зазора не осталось.
+
+Именно от этого положения файл отсчитывал перемещения по Z. За высоту верхнего слоя я принял 114,556 мм по нарезке. Сначала сопло поднялось на 5 мм для переезда. Первую линию продолжения файл задал на 0,082 мм выше точки касания, что соответствует Z114,638 мм в исходной модели.
+
+> Это описание одного случая. Home над деталью может привести к столкновению, а тонкая перемычка может прогнуться. По касанию нельзя определить абсолютную высоту над столом.
+
+### Evidence / Что проверено
+
+The restart assumed the support interface was complete. The reviewed tail began after the material change and contained 439 layers and 166,998 deposition moves. About eight new layers were visible at the first check. The exact interruption point and joint strength remain unknown.
+
+При восстановлении исходили из того, что контактная площадка уже напечатана. Файл начинался после блока смены материала и содержал 439 слоёв и 166 998 движений с подачей. При первой проверке было видно около восьми новых слоёв. Точная точка остановки и прочность стыка неизвестны.

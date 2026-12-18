@@ -153,7 +153,7 @@ def draft(lines, layers, layer, base, first, bed, nozzle):
         "check reference height",
     )
     require(base + 5 < 180 and layers[-1][2] <= 177, "insufficient Z clearance")
-    # The operator supplies a reviewed start line. Require explicit XY and Z before it.
+    # Use the reviewed start line. Require explicit XY and Z before it.
     xy = z = feed = fan = None
     for i in range(start, first):
         row = words(lines[i])
