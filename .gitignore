@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+*.gcode
+*.3mf
+*.log
+*.review.txt
+*.html
+.env*

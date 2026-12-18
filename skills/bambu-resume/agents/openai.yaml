@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bambu Resume"
+  short_description: "Анализ остановки и восстановление печати A1 mini"
+  default_prompt: "Используй $bambu-resume для проверки G-code и подготовки возобновления печати без запуска принтера."

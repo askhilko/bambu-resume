@@ -1,0 +1,28 @@
+; Offline parser fixture only. Not a printable job.
+; printer_model = Bambu Lab A1 mini
+; nozzle_diameter = 0.4
+; filament_type = PETG
+; use_relative_e_distances = 1
+; total layer number: 2
+G21
+G90
+M83
+; CHANGE_LAYER
+; Z_HEIGHT: 10.1
+M106 S90
+G1 X80 Y90 F1800
+G1 Z10.1 F60
+G1 F900
+G1 X81 Y90 E.03
+G2 X82 Y90 I.5 J0 E.05
+; CHANGE_LAYER
+; Z_HEIGHT: 10.22
+G17
+G3 Z10.5 I1 J0 P1 F3000
+G1 X82 Y91 Z10.5
+G1 Z10.22
+G1 X81 Y91 E.03
+; MACHINE_END_GCODE_START
+M104 S0
+M140 S0
+; EXECUTABLE_BLOCK_END
